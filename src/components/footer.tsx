@@ -9,7 +9,8 @@ export function Footer() {
           <p>Your images. Nothing extra.</p>
         </div>
         <nav aria-label="Footer navigation">
-          <Link href="/#tool">The tool</Link>
+          <Link href="/#tool">Images</Link>
+          <Link href="/#documents">Documents</Link>
           <Link href="/#how-it-works">How it works</Link>
           <Link href="/#faq">FAQ</Link>
           <Link href="/privacy/">Privacy</Link>

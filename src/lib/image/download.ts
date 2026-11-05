@@ -1,4 +1,4 @@
-import type { ImageItem } from '@/types/image';
+import type { FileItem } from '@/types/workspace';
 import { uniqueName } from './formats';
 export function download(blob: Blob, name: string) {
   const url = URL.createObjectURL(blob),
@@ -10,7 +10,11 @@ export function download(blob: Blob, name: string) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
-export async function downloadZip(items: ImageItem[], progress: (n: number) => void) {
+export async function downloadZip(
+  items: FileItem[],
+  progress: (n: number) => void,
+  name = 'unmeta-clean-images.zip',
+) {
   const { default: JSZip } = await import('jszip');
   const zip = new JSZip(),
     used = new Set<string>();
@@ -19,5 +23,5 @@ export async function downloadZip(items: ImageItem[], progress: (n: number) => v
   const blob = await zip.generateAsync({ type: 'blob', compression: 'STORE' }, (m) =>
     progress(m.percent),
   );
-  download(blob, 'unmeta-clean-images.zip');
+  download(blob, name);
 }

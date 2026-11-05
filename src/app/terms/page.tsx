@@ -11,14 +11,14 @@ export default function Terms() {
       <span className="eyebrow">THE DETAILS, IN PLAIN LANGUAGE.</span>
       <h1>Terms of use.</h1>
       <p className="intro">
-        Unmeta is a free browser-based utility for inspecting and removing supported embedded image
-        metadata.
+        Unmeta is a free browser-based utility for inspecting and removing supported image and
+        document metadata.
       </p>
       <h2>Using the tool</h2>
       <p>
-        Use Unmeta only with images you are authorized to process. You remain responsible for your
+        Use Unmeta only with files you are authorized to process. You remain responsible for your
         files, permissions, use of the output, and any applicable obligations relating to
-        attribution, copyright, or provenance. Unmeta does not take ownership of your images.
+        attribution, copyright, or provenance. Unmeta does not take ownership of your files.
       </p>
       <h2>Processing and accuracy</h2>
       <p>
@@ -27,6 +27,15 @@ export default function Terms() {
         Field counts may include both container indicators and individual fields. No guarantee is
         made that all metadata is detected or removed. C2PA indicators are not credential
         validation. Pixel-based watermarks and AI detection are outside the tool’s scope.
+      </p>
+      <h2>Document processing</h2>
+      <p>
+        Word .docx cleaning removes supported property parts and archive metadata. PDF cleaning
+        rewrites the file without its information dictionary, metadata streams, and identifiers.
+        Comments, tracked changes, annotations, forms, hidden content, and embedded files are not
+        sanitized. Signed, encrypted, macro-enabled, and legacy .doc files are unsupported.
+        Rewriting can affect PDF/A conformance or linearization. Verify the output and keep your
+        originals.
       </p>
       <h2>Image changes</h2>
       <p>
@@ -45,7 +54,7 @@ export default function Terms() {
       </p>
       <h2>Privacy</h2>
       <p>
-        All image processing is local to your browser. Read the{' '}
+        All image and document processing is local to your browser. Read the{' '}
         <Link href="/privacy/">privacy page</Link> for details of temporary memory, website hosting
         requests, and downloads.
       </p>

@@ -17,7 +17,10 @@ export function Navigation() {
         <Brand />
         <nav className={open ? 'nav-links open' : 'nav-links'} aria-label="Main navigation">
           <Link href="/#tool" onClick={() => setOpen(false)}>
-            The tool
+            Images
+          </Link>
+          <Link href="/#documents" onClick={() => setOpen(false)}>
+            Documents
           </Link>
           <Link href="/#how-it-works" onClick={() => setOpen(false)}>
             How it works

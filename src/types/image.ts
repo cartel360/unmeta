@@ -5,7 +5,7 @@ export type Options = {
   maxDimension: number;
   background: string;
 };
-export type Field = { key: string; category: string; value: string };
+export type Field = { key: string; category: string; value: string; label?: string };
 export type Inspection = { fields: Field[]; notes: string[]; checked: string[] };
 export type Result = {
   blob: Blob;

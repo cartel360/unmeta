@@ -22,6 +22,8 @@ The following license texts are reproduced from the installed packages, includin
 | `react`                     | 19.2.4  | [MIT](public/licenses/react.txt)                                        |
 | `react-dom`                 | 19.2.4  | [MIT](public/licenses/react-dom.txt)                                    |
 | `tailwind-merge`            | 3.7.0   | [MIT](public/licenses/tailwind-merge.txt)                               |
+| `@xmldom/xmldom`            | 0.9.12  | [MIT](public/licenses/xmldom-xmldom.txt)                                |
+| `pdf-lib`                   | 1.17.1  | [MIT](public/licenses/pdf-lib.txt)                                      |
 
 JSZip is used under the MIT option of its dual license. Its upstream license file includes both available license texts. Lucide's notice includes the MIT terms for icons derived from Feather.
 

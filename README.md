@@ -4,6 +4,8 @@
 
 Unmeta inspects and removes supported image metadata from JPEG, PNG, and WebP files. Images are processed locally in the browser, with options for format conversion, quality, resizing, and batch downloads.
 
+The Documents section also inspects and removes supported properties from Word `.docx` files and PDFs.
+
 The application exports as a static website. It requires no backend, database, or accounts.
 
 ## Getting started
@@ -22,6 +24,7 @@ Open http://localhost:3000.
 - Next.js App Router, React, and TypeScript
 - Tailwind CSS, Radix UI, Lucide, and Motion
 - exifr for supported EXIF, GPS, XMP, and IPTC extraction
+- pdf-lib for PDF rewriting and xmldom for Word package XML
 - Canvas, ImageBitmap, and OffscreenCanvas for image processing
 - Web Workers for background encoding
 - JSZip for batch downloads
@@ -37,7 +40,8 @@ src/
   components/      Upload, workspace, inspector, and shared UI
   config/          Site configuration
   hooks/           Workspace state and batch processing
-  lib/image/       Validation, container parsing, inspection, encoding, and downloads
+  lib/image/       Image validation, inspection, encoding, and downloads
+  lib/documents/   Word/PDF validation, property removal, and output verification
   types/           Image and metadata types
   workers/         Background image encoding
 scripts/           Static preview server and security header generation
@@ -91,6 +95,25 @@ JPEG and WebP re-encoding can reduce quality. PNG preserves canvas pixel values,
 
 Output settings apply to images that have not yet been processed. To change a completed image's settings, remove it and add it again.
 
+## Document processing
+
+The Documents workspace supports Word `.docx` files and PDFs. Files are inspected, cleaned, and verified locally, with individual downloads, batch ZIP downloads, and cancellation of pending work. Documents keep their original format.
+
+| Format       | Metadata removed                                                                                                                                                         |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Word `.docx` | Core properties (author, title, dates, and editor), extended application properties, custom properties, document thumbnails, ZIP comments, and source archive timestamps |
+| PDF          | Document information dictionary, XMP metadata streams attached to the document or its objects, and file identifiers                                                      |
+
+Word processing removes property parts and their package references, then rebuilds the archive with neutral timestamps. Body XML, formatting, media, and review content are retained. PDF processing rewrites the file and discards unreachable objects, including old property dictionaries, metadata streams, and incremental-history objects. The output is inspected again before download.
+
+Document processing uses a separate Web Worker, with a main-thread fallback when workers are unavailable. The document libraries load on demand. No document preview is embedded in the page.
+
+Documents are limited to 20 MB each. Word archives are limited to 4,096 entries, 100 MB of expanded content, 25 MB per part, 8 MB per XML part, and 2 MB per property part. Both declared sizes and actual decompression are bounded. PDFs are limited to 500 pages and 100,000 parsed objects. The workspace supports up to 30 documents, 150 MB of originals, and 200 MB of retained results.
+
+Legacy `.doc`, macro-enabled Word files, signed documents, encrypted files, and ZIP64 Word archives are unsupported. Save an unsigned, unencrypted `.docx` or PDF copy before using the tool.
+
+Document cleaning removes supported properties, not document content. Comments, tracked changes, revision authors, annotations, form values, custom XML, hidden text, hyperlinks, and embedded files may retain information. Individual PDF XMP fields are not parsed; the detected streams are removed as a whole. Rewriting may change PDF/A conformance or linearization. Editors may add metadata again when saving a cleaned document.
+
 ## Testing
 
 ```sh
@@ -104,7 +127,7 @@ npm run test:e2e
 
 Browser tests run against the static export, including its production security headers, using a local server on port 3100. Build the application before running them. To use an installed Chrome browser, set `PLAYWRIGHT_CHANNEL=chrome`.
 
-The test suite covers file validation, metadata parsing and comparison, output sizing, filenames, worker processing, canvas fallback, EXIF orientation, transparency, downloads, ZIP archives, cancellation, clipboard and drag-and-drop input, workspace reset, responsive navigation, and local-only image processing. Image fixtures are generated in the tests.
+The test suite covers file validation, metadata parsing and comparison, output sizing, filenames, worker processing, canvas fallback, EXIF orientation, transparency, downloads, ZIP archives, cancellation, clipboard and drag-and-drop input, workspace reset, responsive navigation, and local-only image processing. Image and document fixtures are generated in the tests. Document tests verify property removal, package integrity, unchanged Word body content, PDF page streams and form values, rejection of unsafe inputs, downloads, cancellation, and browser-local processing.
 
 Format the source with:
 

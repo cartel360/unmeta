@@ -12,7 +12,8 @@ export default function Home() {
             '@context': 'https://schema.org',
             '@type': 'WebApplication',
             name: 'Unmeta',
-            description: 'Inspect and remove supported image metadata locally in your browser.',
+            description:
+              'Inspect and remove supported image and document metadata locally in your browser.',
             applicationCategory: 'MultimediaApplication',
             operatingSystem: 'Any',
             browserRequirements: 'Requires a modern browser with JavaScript enabled',

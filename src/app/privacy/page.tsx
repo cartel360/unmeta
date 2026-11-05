@@ -10,36 +10,39 @@ export default function Privacy() {
       <span className="eyebrow">YOUR FILES. YOUR BUSINESS.</span>
       <h1>Privacy, by design.</h1>
       <p className="intro">
-        Unmeta processes your images locally. We built it to work without receiving them.
+        Unmeta processes your images and documents locally. We built it to work without receiving
+        them.
       </p>
-      <h2>What happens to your images</h2>
+      <h2>What happens to your files</h2>
       <p>
-        Image inspection, decoding, re-encoding, verification, and ZIP generation happen in your
-        browser. The application has no image upload endpoint and does not send your images or their
-        metadata to external services. No account is required.
+        Image inspection and re-encoding, document metadata removal, verification, and ZIP
+        generation happen in your browser. The application has no image upload endpoint and does not
+        send your images, documents, or their metadata to external services. No account is required.
       </p>
       <h2>Temporary browser memory</h2>
       <p>
         Your selected files, previews, and processed outputs exist in memory for the current
-        session. Unmeta does not save image data in cookies, localStorage, sessionStorage, or
-        IndexedDB. Removing an image, clearing the workspace, or leaving the page releases
-        application references and object URLs. Browser and operating-system memory handling, swap,
-        extensions, and downloaded files are outside the application’s direct control.
+        session. Unmeta does not save image or document data in cookies, localStorage,
+        sessionStorage, or IndexedDB. Removing an image, clearing the workspace, or leaving the page
+        releases application references and object URLs. Browser and operating-system memory
+        handling, swap, extensions, and downloaded files are outside the application’s direct
+        control.
       </p>
       <h2>Website requests and hosting</h2>
       <p>
         Your browser requests the static website files from the hosting provider. That provider may
         receive standard connection information such as IP addresses, request times, browser
         headers, and requested URLs, according to its own policies. These requests do not contain
-        images selected through the application. Unmeta includes no advertising, analytics,
+        files selected through the application. Unmeta includes no advertising, analytics,
         third-party tracking scripts, or error-reporting services.
       </p>
       <h2>Downloads and sharing</h2>
       <p>
-        Downloads are saved where your browser places them. The original image is unchanged. Only
-        share the processed output if you want to avoid sharing the original embedded metadata.
-        Browser encoders may add technical information, and the inspector cannot detect all possible
-        metadata or pixel-based watermarks.
+        Downloads are saved where your browser places them. Original files are unchanged. Only share
+        the processed output if you want to avoid sharing the original embedded metadata. Document
+        editors and browser encoders may add technical information, and the inspector cannot detect
+        all possible metadata or pixel-based watermarks. Document cleaning does not sanitize
+        comments, revisions, form values, hidden content, or embedded files.
       </p>
       <h2>Your control</h2>
       <p>

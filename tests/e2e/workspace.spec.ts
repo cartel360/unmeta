@@ -87,7 +87,7 @@ test('inspect, clean, verify and download without uploading', async ({ page }) =
     const url = new URL(request);
     expect(url.origin).toBe('http://127.0.0.1:3100');
     expect(url.pathname).toMatch(
-      /^\/(?:$|_next\/|__next\.[^/]+\.txt$|icon\.svg|favicon\.ico|privacy\/|terms\/)/,
+      /^\/(?:$|_next\/|images\/|logo-(?:dark|light)\.png|__next\.[^/]+\.txt$|icon\.svg|favicon\.ico|privacy\/|terms\/)/,
     );
     expect(decodeURIComponent(url.href)).not.toContain('Private Author');
     expect(url.href).not.toContain('private.png');
@@ -134,7 +134,7 @@ test('desktop landing and legal pages', async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 1050 });
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Your images.');
-  await expect(page.locator('.tool-shell')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#tool .tool-shell')).toHaveCSS('opacity', '1');
   await expect(page.getByRole('button', { name: 'Choose images', exact: true })).toBeInViewport();
   await page.screenshot({ path: 'test-results/desktop.png', fullPage: true });
   await page.goto('/privacy/');
@@ -301,7 +301,7 @@ test('JPEG output uses the configured transparency background', async ({ page })
 
 test('clipboard paste and file drop both populate the workspace', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('.tool-shell')).toHaveCSS('opacity', '1');
+  await expect(page.locator('#tool .tool-shell')).toHaveCSS('opacity', '1');
   await page.evaluate(
     (bytes) => {
       const data = new DataTransfer();

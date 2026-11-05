@@ -13,11 +13,11 @@ import {
 import Link from 'next/link';
 import { Workspace } from './workspace';
 import { FAQ } from './faq';
+import { DocumentsSection } from './documents/documents-section';
 export function Landing() {
   return (
     <main>
       <section className="hero container" id="tool">
-
         <div className="hero-copy">
           <div className="privacy-tag">
             <span />
@@ -29,15 +29,13 @@ export function Landing() {
             <span>Nothing extra.</span>
           </h1>
           <p>
-            Unmeta is a free, privacy-first image metadata cleaner
-            that removes EXIF, GPS, C2PA Content Credentials,
-            AI generation tags, and Stable Diffusion parameters
-            from your images.
+            Unmeta is a free, privacy-first image metadata cleaner that removes EXIF, GPS, C2PA
+            Content Credentials, AI generation tags, and Stable Diffusion parameters from your
+            images.
           </p>
           <p className="hero-subtext">
-            Protect your privacy before you share. Everything
-            happens directly in your browser, with no uploads,
-            no accounts, and no image storage.
+            Protect your privacy before you share. Everything happens directly in your browser, with
+            no uploads, no accounts, and no image storage.
           </p>
           <div className="hero-points">
             <span>
@@ -71,6 +69,7 @@ export function Landing() {
           </span>
         </div>
       </section>
+      <DocumentsSection />
       <section className="section container" id="how-it-works">
         <div className="section-heading">
           <div>
@@ -164,9 +163,8 @@ export function Landing() {
             <ScanLine />
             <h3>Hidden, now visible.</h3>
             <p>
-              Inspect EXIF, GPS, AI generation tags, Stable Diffusion
-              parameters, and other supported image metadata
-              before cleaning.
+              Inspect EXIF, GPS, AI generation tags, Stable Diffusion parameters, and other
+              supported image metadata before cleaning.
             </p>
           </article>
 

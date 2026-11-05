@@ -3,6 +3,18 @@ import * as Accordion from '@radix-ui/react-accordion';
 import { Plus } from 'lucide-react';
 const questions = [
   [
+    'Can Unmeta remove metadata from Word documents and PDFs?',
+    'Yes. The Documents section supports modern Word .docx files and PDFs, up to 20 MB each. It removes Word core, application, and custom properties, document thumbnails, and ZIP comments/source timestamps. For PDFs, it removes the information dictionary, XMP metadata streams, and document identifiers, then checks the output again. Your files stay in your browser.',
+  ],
+  [
+    'Does document cleaning remove comments, revisions, or hidden content?',
+    'No. This tool removes supported document properties; it does not redact content. Comments, tracked changes, revision authors, form values, attachments, custom XML, and metadata inside embedded images or files may remain. Review those separately before sharing.',
+  ],
+  [
+    'Can I clean old .doc files or signed documents?',
+    'Legacy .doc, macro-enabled Word files, signed documents, and encrypted files are unsupported. Save an unsigned, unencrypted .docx or PDF copy first. Word and PDF editors may add metadata again when you save the cleaned file.',
+  ],
+  [
     'What is image metadata?',
     'Metadata is information stored alongside an image’s pixels. It can include camera settings, capture dates, GPS location, editing software, copyright information, and AI generation prompts.',
   ],

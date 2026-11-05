@@ -5,7 +5,7 @@ import { Footer } from '@/components/footer';
 import { site } from '@/config/site';
 
 const description =
-  'Unmeta is a free, privacy-first image metadata cleaner that removes supported EXIF, GPS, C2PA, AI generation tags, and Stable Diffusion parameters. Process JPEG, PNG, and WebP images directly in your browser with no uploads, accounts, or image storage.';
+  'Unmeta is a free, privacy-first image metadata cleaner that removes supported EXIF, GPS, C2PA, AI generation tags, and Stable Diffusion parameters. Process JPEG, PNG, and WebP images and remove Word DOCX and PDF document properties locally, with no uploads or accounts.';
 
 export const metadata: Metadata = {
   metadataBase: site.url ? new URL(site.url) : undefined,
@@ -37,11 +37,7 @@ export const viewport: Viewport = {
   themeColor: '#0c0c0f',
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" data-theme="dark">
       <body>
