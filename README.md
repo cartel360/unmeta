@@ -135,6 +135,16 @@ Format the source with:
 npm run format
 ```
 
+## Install and use offline
+
+Unmeta is an installable progressive web app. Open the site over HTTPS and use **Install app** in the footer or your browser’s install menu. On iPhone and iPad, use **Share → Add to Home Screen**.
+
+The footer shows **Available offline** after the first successful offline setup. App pages, fonts, icons, and all image/document processing libraries are cached, including tools that have not been opened yet. Images, documents, metadata, and generated results stay in memory and are never cached. Browser storage limits or clearing site data can remove the offline files; reopen the site online to prepare them again.
+
+Updates download in the background and wait for all Unmeta windows to close before activating. Finish processing and download your results before closing. The app does not force a reload or interrupt a workspace.
+
+`src/app/manifest.ts` defines the app manifest. The postbuild step generates `out/sw.js` from `scripts/service-worker.js` and a versioned list of exported static files. Cache versions include resource hashes, the worker template, and the hosting headers. Installation verifies each resource’s integrity. Service workers are registered only in production builds; use the exported site on HTTPS or localhost to test offline behavior.
+
 ## Configuration
 
 Copy `.env.example` to `.env.local` to configure optional values. Public environment variables are read at build time.
@@ -175,3 +185,5 @@ The production Content Security Policy restricts connections and assets to the s
 Unmeta is licensed under the [ISC License](LICENSE).
 
 Third-party packages retain their respective licenses. See [Third-party notices](THIRD_PARTY_NOTICES.md) for dependency attributions and license texts. Geist and Geist Mono are licensed under the SIL Open Font License 1.1. License files are also included in the static export under `/licenses/`.
+
+The generated headers also disable HTTP caching for `sw.js` and revalidate the manifest so browsers can discover app updates.

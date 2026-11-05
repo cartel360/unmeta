@@ -28,6 +28,14 @@ export default function Privacy() {
         handling, swap, extensions, and downloaded files are outside the application’s direct
         control.
       </p>
+      <h2>Installation and offline use</h2>
+      <p>
+        Unmeta can be installed as a progressive web app. A service worker stores the website’s
+        static pages, icons, fonts, and processing libraries in your browser’s Cache Storage for
+        offline use. Selected images, documents, extracted metadata, and processing results are
+        never added to that cache. Clearing site data in your browser removes the offline app files.
+        Saved downloads remain under your control.
+      </p>
       <h2>Website requests and hosting</h2>
       <p>
         Your browser requests the static website files from the hosting provider. That provider may

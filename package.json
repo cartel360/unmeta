@@ -9,7 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:e2e": "playwright test",
-    "postbuild": "node scripts/security-headers.mjs",
+    "postbuild": "node scripts/security-headers.mjs && node scripts/build-pwa.mjs",
     "format": "node node_modules/prettier/bin/prettier.cjs --write src tests scripts *.ts *.mjs *.json"
   },
   "keywords": [],

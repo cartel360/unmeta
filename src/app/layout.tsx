@@ -14,8 +14,12 @@ export const metadata: Metadata = {
     template: '%s | Unmeta',
   },
   description,
+  applicationName: 'Unmeta',
+  manifest: '/manifest.webmanifest',
+  appleWebApp: { capable: true, title: 'Unmeta', statusBarStyle: 'default' },
   icons: {
     icon: '/icon.svg',
+    apple: '/icons/apple-touch-icon.png',
   },
   openGraph: {
     title: 'Unmeta — Your images. Nothing extra.',

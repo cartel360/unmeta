@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { Brand } from './brand';
+import { PwaControls } from './pwa/pwa-controls';
 export function Footer() {
   return (
     <footer className="footer container">
@@ -17,6 +18,7 @@ export function Footer() {
           <Link href="/terms/">Terms</Link>
         </nav>
       </div>
+      <PwaControls />
       <div className="footer-bottom">
         <span>© {new Date().getFullYear()} Unmeta</span>
         <span>Built for your browser. Designed for your privacy.</span>
