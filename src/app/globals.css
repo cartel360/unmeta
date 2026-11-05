@@ -671,18 +671,18 @@ h3 {
   margin-left: auto;
 }
 .faq-section {
-  display: grid;
-  grid-template-columns: 1fr 1.35fr;
-  gap: 65px;
-  padding-top: 100px;
+  max-width: 900px;
+  padding-top: 88px;
   padding-bottom: 55px;
 }
-.faq-section h2 {
-  margin-bottom: 16px;
+.faq-heading {
+  margin-bottom: 32px;
 }
-.faq-section > .muted,
-.faq-section > div > .muted {
-  font-size: 11px;
+.faq-section h2 {
+  margin-bottom: 12px;
+}
+.faq-heading > .muted {
+  font-size: 13px;
 }
 .faq-item {
   border-bottom: 1px solid var(--border);
@@ -1224,9 +1224,6 @@ h3 {
   .format-label {
     display: none;
   }
-  .faq-section {
-    gap: 35px;
-  }
   .image-select strong {
     max-width: 230px;
   }
@@ -1405,10 +1402,11 @@ h3 {
     padding: 20px;
   }
   .faq-section {
-    grid-template-columns: 1fr;
-    gap: 27px;
     padding-top: 60px;
     padding-bottom: 35px;
+  }
+  .faq-heading {
+    margin-bottom: 24px;
   }
   .faq-trigger {
     font-size: 12px;

@@ -57,13 +57,9 @@ const questions = [
 ];
 export function FAQ() {
   return (
-    <section id="faq" className="faq-section section container">
-      <div>
-        <h2>
-          Good questions.
-          <br />
-          Straight answers.
-        </h2>
+    <section id="faq" className="faq-section section container" aria-labelledby="faq-heading">
+      <div className="faq-heading">
+        <h2 id="faq-heading">Good questions. Straight answers.</h2>
         <p className="muted">Privacy starts with knowing what’s happening.</p>
       </div>
       <Accordion.Root type="single" collapsible className="faq-list">
